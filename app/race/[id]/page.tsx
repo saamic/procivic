@@ -133,7 +133,12 @@ export default async function RacePage({
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      No fundraising reported to the FEC.
+                      The FEC lists no fundraising totals under this candidate&rsquo;s ID.{" "}
+                      {c.fecCandidateId && (
+                        <SourceLink href={`https://www.fec.gov/data/candidate/${c.fecCandidateId}/`}>
+                          FEC
+                        </SourceLink>
+                      )}
                     </p>
                   )}
                 </div>
