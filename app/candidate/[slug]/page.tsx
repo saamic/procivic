@@ -1,3 +1,4 @@
+import { DataFreshness } from "@/components/shared/DataFreshness";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Network } from "lucide-react";
@@ -87,6 +88,7 @@ export default async function CandidatePage({
             donors={c.funding.topDonors}
             sourceUrl={c.funding.sourceUrl}
           />
+          <DataFreshness entity={`candidate:${slug}`} />
         </div>
       </ProfileSection>
 

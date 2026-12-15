@@ -18,7 +18,7 @@
   "stances": [
     {
       "issue": "housing",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 423"
@@ -26,7 +26,7 @@
     },
     {
       "issue": "homelessness_safety",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 43"
@@ -34,7 +34,7 @@
     },
     {
       "issue": "business_tax",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 584"
@@ -42,7 +42,7 @@
     },
     {
       "issue": "inequality_labor",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 799"
@@ -50,7 +50,7 @@
     },
     {
       "issue": "city_fiscal",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 867"
@@ -58,7 +58,7 @@
     },
     {
       "issue": "govt_reform",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 411"
@@ -66,7 +66,7 @@
     },
     {
       "issue": "climate",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 253"
@@ -74,7 +74,7 @@
     },
     {
       "issue": "healthcare",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 770"
@@ -82,7 +82,7 @@
     },
     {
       "issue": "immigration",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 227"
@@ -90,7 +90,7 @@
     },
     {
       "issue": "civil_democracy",
-      "value": 1.0,
+      "value": 1,
       "basis": "votes",
       "derivedFrom": [
         "SB 362"
@@ -102,6 +102,7 @@
       "issue": "housing",
       "billId": "SB 423",
       "title": "Land use: streamlined housing approvals: multifamily housing developments.",
+      "date": "2023-05-31",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB423/"
@@ -110,6 +111,7 @@
       "issue": "homelessness_safety",
       "billId": "SB 43",
       "title": "Behavioral health.",
+      "date": "2023-05-26",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB43/"
@@ -118,6 +120,7 @@
       "issue": "business_tax",
       "billId": "SB 584",
       "title": "Laborforce housing: Short-Term Rental Tax Law.",
+      "date": "2023-05-31",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB584/"
@@ -126,6 +129,7 @@
       "issue": "inequality_labor",
       "billId": "SB 799",
       "title": "Unemployment insurance: trade disputes: eligibility for benefits.",
+      "date": "2023-09-14",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB799/"
@@ -134,6 +138,7 @@
       "issue": "city_fiscal",
       "billId": "SB 867",
       "title": "Safe Drinking Water, Wildfire Prevention, Drought Preparedness, and Clean Air Bond Act of 2024.",
+      "date": "2023-05-31",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB867/"
@@ -142,6 +147,7 @@
       "issue": "govt_reform",
       "billId": "SB 411",
       "title": "Open meetings: teleconferences: neighborhood councils.",
+      "date": "2023-05-15",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB411/"
@@ -150,6 +156,7 @@
       "issue": "climate",
       "billId": "SB 253",
       "title": "Climate Corporate Data Accountability Act.",
+      "date": "2023-05-30",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB253/"
@@ -158,6 +165,7 @@
       "issue": "healthcare",
       "billId": "SB 770",
       "title": "Health care: unified health care financing.",
+      "date": "2023-05-30",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB770/"
@@ -166,6 +174,7 @@
       "issue": "immigration",
       "billId": "SB 227",
       "title": "Unemployment: Excluded Workers Program.",
+      "date": "2023-05-30",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB227/"
@@ -174,13 +183,14 @@
       "issue": "civil_democracy",
       "billId": "SB 362",
       "title": "Data broker registration: accessible deletion mechanism.",
+      "date": "2023-05-31",
       "position": "Yea",
       "direction": 1,
       "sourceUrl": "https://openstates.org/ca/bills/20232024/SB362/"
     }
   ],
   "funding": {
-    "total": 3958852.97,
+    "total": 6161149.22,
     "itemizedIndividualTotal": 3369200.97,
     "itemizedIndividualTxns": 3198,
     "topDonors": [
@@ -192,85 +202,85 @@
       },
       {
         "name": "CERON URIBE, JUAN FELIPE",
-        "amount": 14000.0,
+        "amount": 14000,
         "employer": "OPENAI",
         "kind": "donor"
       },
       {
         "name": "FILAN, DANIEL",
-        "amount": 14000.0,
+        "amount": 14000,
         "employer": "MATS RESEARCH, INC",
         "kind": "donor"
       },
       {
         "name": "ABELE, EMMA",
-        "amount": 14000.0,
+        "amount": 14000,
         "employer": "PROTECTIVE EQUIPMENT INC.",
         "kind": "donor"
       },
       {
         "name": "YOU, JOSHUA",
-        "amount": 12500.0,
+        "amount": 12500,
         "employer": "EPOCH AI",
         "kind": "donor"
       },
       {
         "name": "WONG, CAROL",
-        "amount": 10700.0,
+        "amount": 10700,
         "employer": "CAROL WONG",
         "kind": "donor"
       },
       {
         "name": "COHEN, MICHAEL",
-        "amount": 10325.0,
+        "amount": 10325,
         "employer": "UC BERKELEY",
         "kind": "donor"
       },
       {
         "name": "MASON, ANDREW",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "N/A",
         "kind": "donor"
       },
       {
         "name": "KAHN, MATTHEW",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "GIBSON, DUNN & CRUTCHER LLP",
         "kind": "donor"
       },
       {
         "name": "SEIBEL, MICHAEL",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "Y COMBINATOR",
         "kind": "donor"
       },
       {
         "name": "MACINNIS, CHARLES",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "PEOPLE CENTER, INC.",
         "kind": "donor"
       },
       {
         "name": "RUSENKO, DAVID",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "LEAP FORWARD VENTURES",
         "kind": "donor"
       },
       {
         "name": "NORRIS, TRENTON",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "HOGAN LOVELLS US LLP",
         "kind": "donor"
       },
       {
         "name": "MUEHLHAUSER, LUKE",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "OPEN PHILANTHROPY",
         "kind": "donor"
       },
       {
         "name": "LARSEN, CHRIS",
-        "amount": 10300.0,
+        "amount": 10300,
         "employer": "RIPPLE, INC.",
         "kind": "donor"
       }
@@ -302,7 +312,7 @@
   "statedStances": [
     {
       "issue": "housing",
-      "value": 1.0,
+      "value": 1,
       "basis": "stated",
       "derivedFrom": [
         "https://www.scottwiener.com/priorities"
@@ -310,7 +320,7 @@
     },
     {
       "issue": "healthcare",
-      "value": 1.0,
+      "value": 1,
       "basis": "stated",
       "derivedFrom": [
         "https://www.scottwiener.com/priorities"
@@ -318,7 +328,7 @@
     },
     {
       "issue": "climate",
-      "value": 1.0,
+      "value": 1,
       "basis": "stated",
       "derivedFrom": [
         "https://www.scottwiener.com/priorities"
@@ -326,7 +336,7 @@
     },
     {
       "issue": "immigration",
-      "value": 1.0,
+      "value": 1,
       "basis": "stated",
       "derivedFrom": [
         "https://www.scottwiener.com/priorities"
@@ -335,27 +345,36 @@
   ],
   "consistencyNote": "No stated-vs-voted contradiction found: on all four issues with a citable stated position (housing, healthcare, climate, immigration), Wiener's stated direction (+1) matches his vote-derived stance (+1), so computeConsistency finds no opposite-sign receipt.",
   "transparency": {
-    "attendance": 1.0,
-    "filingTimeliness": 1.0,
+    "attendance": 1,
+    "filingTimeliness": 1,
     "disclosure": 0.6407,
     "components": [
       {
         "label": "Key-vote attendance",
-        "value": 1.0,
-        "basis": "10 of 10 curated CA Senate key votes (votes[]) had a Yea/Nay cast by Wiener (none absent); computed from cached data/raw/os_*.json roll-call rosters.",
-        "count": { "cast": 10, "total": 10 }
+        "value": 1,
+        "basis": "A Yea or Nay was recorded on 10 of the 10 key votes listed on this page.",
+        "count": {
+          "cast": 10,
+          "total": 10
+        }
       },
       {
         "label": "FEC filing timeliness",
-        "value": 1.0,
+        "value": 1,
         "basis": "OpenFEC exposes no explicit late flag for committee C00909283's 28 filings, so timeliness is derived for the 4 original (amendment_indicator=N) periodic F3 reports with standard statutory deadlines (Q2 2025, Q3 2025, Year-End 2025, Q1 2026): all 4 were received on or before the FEC quarterly deadline (15th of the month after quarter-end; Year-End by Jan 31). Amendments (A) and 48-hour F6 notices are excluded as they are not late-filing events. On-time = 4 of 4.",
-        "count": { "onTime": 4, "total": 4 }
+        "count": {
+          "onTime": 4,
+          "total": 4
+        }
       },
       {
         "label": "Donor disclosure completeness",
         "value": 0.6407,
         "basis": "2,049 of 3,198 itemized INDIVIDUAL contributions (committee C00909283, 2026 cycle) carry BOTH a contributor_employer AND a contributor_occupation; 1,105 carry neither and 44 carry occupation only (0 carry employer only). Computed across the full Schedule A set from OpenFEC.",
-        "count": { "bothEmployerAndOccupation": 2049, "total": 3198 }
+        "count": {
+          "bothEmployerAndOccupation": 2049,
+          "total": 3198
+        }
       }
     ],
     "sourceUrls": [
@@ -365,7 +384,6 @@
     ]
   },
   "meta": {
-    "generatedAt": "2026-06-13",
     "sources": {
       "votes": "OpenStates v3 (CA Senate roll calls; one representative bill per issue)",
       "funding": "OpenFEC schedules/schedule_a (itemized INDIVIDUAL contributions), 2026 cycle, committee C00909283",

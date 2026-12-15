@@ -1,3 +1,4 @@
+import { DataFreshness } from "@/components/shared/DataFreshness";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -77,6 +78,9 @@ export default async function RacePage({
           Alignment is computed only where a standardized voting record exists. Everyone&rsquo;s
           funding is sourced from the FEC.
         </p>
+        <div className="mb-3">
+          <DataFreshness entity={`race:${r.id}`} />
+        </div>
 
         <ul className="space-y-3">
           {candidates.map((c) => {
@@ -129,7 +133,7 @@ export default async function RacePage({
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      No FEC committee on file.
+                      No fundraising reported to the FEC.
                     </p>
                   )}
                 </div>

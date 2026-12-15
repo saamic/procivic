@@ -42,13 +42,13 @@ Change a quiz answer and the whole ballot re-scores instantly.
 The single biggest demo risk is a live source API failing on stage, so **no source API is hit at request time.**
 
 ```
-ingest-ballot workflow  ──fetch · join IDs · derive stances/scores · adversarially verify vs source──►  /data/*.json  (committed)
+npm run ingest (daily) ──fetch · derive stances/totals · validate · independently verify vs source──►  /data/*.json  (committed)
                                                                                                               │ read at build / request time
 Next.js app (Vercel)  ◄──────────────────────────────────────────────────────────────────────────────────┘
    + /api/recommend, /api/ask → Claude (grounded + cited; deterministic fallback so it runs key-less)
 ```
 
-- The **`ingest-ballot`** workflow fetches each ballot item's ground truth, derives stances/scores, and a **fresh adversarial verifier re-fetches the source** to confirm it before anything is written to the static `/data` JSON store (`/data/candidates`, `/data/measures`, `/data/races`, `/data/ballot.json`).
+- The **data engine** (`ingest/`) re-fetches every source, recomputes the derived numbers, and validates them before anything is written to the static `/data` JSON store (`/data/candidates`, `/data/measures`, `/data/races`). See [Data engine](#data-engine).
 - The **app reads only that store** — zero live calls to OpenStates / OpenFEC / DataSF at request time. Bulletproof demo.
 - **Live AI** runs through `/api/recommend` (personalized "why for you") and `/api/ask` (grounded Q&A), both constrained to a verified evidence bundle with mandatory citations and instructed to refuse rather than fabricate. With **no `ANTHROPIC_API_KEY`**, both routes fall back to a deterministic, still-cited answer — the app works fully key-less and never 500s.
 
@@ -90,7 +90,22 @@ Next.js app (Vercel)  ◄──────────────────�
 - **DataSF SODA** (SF Ethics) — local measure funding, for/against, by committee.
 - **Official / SPUR / Ballotpedia / Wikipedia** — plain-language measure summaries and results.
 
-Raw fetched responses are kept under `data/raw/` as the inspectable audit trail.
+OpenStates responses are cached under `data/raw/openstates/` (the API allows 500 requests a day; roll calls from an adjourned session never change).
+
+## Data engine
+
+`ingest/registry.ts` is the single list of what the site covers: each candidate, bill and campaign committee with its source IDs. Everything numeric in `/data` is derived from it by code and is never edited by hand.
+
+```bash
+npm run ingest       # refresh /data from the sources (FEC_API_KEY and OPENSTATES_API_KEY for a full refresh)
+npm run data:check   # validate /data offline
+npm test             # unit tests for the transforms, validation and guards
+```
+
+- **Checks before writing.** Each file is validated (shape, https sources, stances recomputed from their votes) and compared with the version it replaces. A total that falls, triples, or loses records is blocked until someone confirms it against the source (`--allow-large-change=<entity>`). A blocked entity is left untouched.
+- **Freshness.** `data/freshness.json` records when each source was last checked and the date its filings run through; profile pages show it, and the refresh fails if any source goes unchecked for 3 days.
+- **Daily refresh** ([`.github/workflows/refresh-data.yml`](./.github/workflows/refresh-data.yml)). GitHub Actions runs the ingest every day. If it fails, and every Monday, a Claude agent ([`.github/agent/maintain.md`](./.github/agent/maintain.md)) investigates and repairs the registry or source clients; it may not write derived numbers. A second Claude agent with no edit tools ([`.github/agent/verify.md`](./.github/agent/verify.md)) re-fetches the sources and must pass every substantive change. A separate job then reruns the tests and build and commits to `main`, which Vercel deploys. Any failure leaves the site as it is and opens an issue.
+- **Repository secrets required:** `ANTHROPIC_API_KEY`, `FEC_API_KEY` ([api.data.gov](https://api.data.gov/signup/)), `OPENSTATES_API_KEY` ([openstates.org](https://openstates.org/accounts/profile/)).
 
 > Note: the homepage's per-election civic statuses ("Registered", "Voted", …) are **illustrative demo placeholders** — Procivic does not have the user's real voter-registration or turnout data.
 
@@ -100,7 +115,7 @@ Raw fetched responses are kept under `data/raw/` as the inspectable audit trail.
 
 - **`RUBRIC.md` is the machine-verifiable `/goal`** — PASS/FAIL gates; the build hillclimbs until they all pass and may not self-certify.
 - **Built in vertical slices** (brand → candidate → quiz/alignment → full ballot → measures → consistency/receipt/Ask → polish/methodology). Each slice was constructed by **parallel section-builder subagents** (one file each) and gated by a **fresh adversarial verifier subagent that re-fetches the sources** — never self-certified. The verifier caught real data errors (an under-counted FEC donor aggregation; a measure result that didn't match its cited source) that were then fixed. See [`ORCHESTRATION.md`](./ORCHESTRATION.md) and the per-slice prompts in [`verifier-prompts.md`](./verifier-prompts.md).
-- **Reusable workflows:** [`workflows/ingest-ballot.workflow.js`](./workflows/ingest-ballot.workflow.js) and [`workflows/verify-rubric.workflow.js`](./workflows/verify-rubric.workflow.js) — rerunnable on a new ballot.
+- **Build-time workflows:** [`workflows/ingest-ballot.workflow.js`](./workflows/ingest-ballot.workflow.js) (the original one-off ingest, since replaced by the data engine above) and [`workflows/verify-rubric.workflow.js`](./workflows/verify-rubric.workflow.js).
 - **Memory:** every API quirk / ID-join gotcha is written down in [`NOTES.md`](./NOTES.md) instead of re-derived.
 - **Session log:** the full Claude Code build transcript is in the repo (`Claude Code session log for build phase.txt`).
 
