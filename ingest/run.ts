@@ -210,7 +210,7 @@ async function ingestMeasure(spec: MeasureSpec): Promise<EntityReport> {
     if (totals.periods === 0) errors.push(`filer ${c.filerNid} has no Form 460 summaries`);
     for (const year of totals.inconsistentYears)
       warnings.push(
-        `${filer.filer_name}: its ${year} period amounts do not add up to its own reported year-to-date total; the sum of period amounts is shown`,
+        `${filer.filer_name}: its ${year} period amounts do not add up to its own reported year-to-date total (usually overlapping periods); the year-to-date total is shown`,
       );
     if (totals.asOf && (!asOf || totals.asOf > asOf)) asOf = totals.asOf;
     sides[c.side].push({
@@ -251,7 +251,7 @@ async function ingestMeasure(spec: MeasureSpec): Promise<EntityReport> {
     funding: {
       support: sides.support,
       oppose: sides.oppose,
-      sourceUrl: first?.sourceUrl ?? before.funding.sourceUrl,
+      sourceUrl: listed.length > 0 ? sfethics.summarySourceUrl(...listed) : before.funding.sourceUrl,
       asOf,
       notes,
     },

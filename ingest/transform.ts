@@ -185,9 +185,9 @@ export function attendance(votes: VoteOut[]): { cast: number; total: number } {
 // ---------- SF Ethics: measure committees ----------
 
 export interface CommitteeTotals {
-  /** Form 460 line 5: monetary + loans + non-monetary contributions, all periods. */
+  /** Form 460 line 5: monetary + loans + non-monetary contributions, all years. */
   totalContributions: number;
-  /** Form 460 line 1: monetary contributions only, all periods. */
+  /** Form 460 line 1: monetary contributions only, all years. */
   monetaryContributions: number;
   /** End of the latest reporting period covered. */
   asOf: string | null;
@@ -199,9 +199,10 @@ export interface CommitteeTotals {
 const num = (s: string | undefined) => Number(s) || 0;
 
 /**
- * Lifetime totals for a committee from its Form 460 summaries. Column B is only calendar
- * year-to-date, so a committee active across two years needs column A summed over every
- * period. The filer's column B is then used as an independent cross-check per year.
+ * Lifetime totals for a committee from its Form 460 summaries. Column B is the filer's own
+ * calendar-year-to-date figure, so the total is the latest column B of each year, added
+ * across years. Summing column A (this period) instead would double-count contributions a
+ * filer reports in two overlapping periods; that sum is kept only as a cross-check.
  */
 export function committeeTotals(rows: SummaryRow[]): CommitteeTotals {
   // One row per reporting period: the most recently filed version wins (amendments).
@@ -212,29 +213,28 @@ export function committeeTotals(rows: SummaryRow[]): CommitteeTotals {
     const prev = byPeriod.get(key);
     if (!prev || r.filing_date > prev.filing_date) byPeriod.set(key, r);
   }
-  const periods = [...byPeriod.values()].sort((a, b) => a.end_date.localeCompare(b.end_date));
-
-  let total = 0;
-  let monetary = 0;
-  const yearSum = new Map<string, number>();
-  const yearToDate = new Map<string, number>();
-  for (const p of periods) {
-    total += num(p.line_5_col_a);
-    monetary += num(p.line_1_col_a);
-    const year = p.end_date.slice(0, 4);
-    yearSum.set(year, (yearSum.get(year) ?? 0) + num(p.line_5_col_a));
-    yearToDate.set(year, num(p.line_5_col_b)); // periods are sorted, so the latest wins
-  }
-  const inconsistentYears = [...yearSum.keys()].filter(
-    (y) => Math.abs(yearSum.get(y)! - yearToDate.get(y)!) > 1,
+  const periods = [...byPeriod.values()].sort(
+    (a, b) => a.end_date.localeCompare(b.end_date) || a.start_date.localeCompare(b.start_date),
   );
 
+  const periodSum = new Map<string, number>();
+  const yearToDate = new Map<string, { total: number; monetary: number }>();
+  for (const p of periods) {
+    const year = p.end_date.slice(0, 4);
+    periodSum.set(year, (periodSum.get(year) ?? 0) + num(p.line_5_col_a));
+    // Periods are sorted, so each year ends up with its latest year-to-date.
+    yearToDate.set(year, { total: num(p.line_5_col_b), monetary: num(p.line_1_col_b) });
+  }
+  const years = [...yearToDate.values()];
+
   return {
-    totalContributions: round2(total),
-    monetaryContributions: round2(monetary),
+    totalContributions: round2(years.reduce((s, y) => s + y.total, 0)),
+    monetaryContributions: round2(years.reduce((s, y) => s + y.monetary, 0)),
     asOf: periods.at(-1)?.end_date.slice(0, 10) ?? null,
     periods: periods.length,
-    inconsistentYears,
+    inconsistentYears: [...periodSum.keys()].filter(
+      (y) => Math.abs(periodSum.get(y)! - yearToDate.get(y)!.total) > 1,
+    ),
   };
 }
 
@@ -243,7 +243,13 @@ export function topContributors(
   topN = 10,
 ): { name: string; amount: number }[] {
   const byName = new Map<string, { name: string; amount: number }>();
+  // A filer can report one transaction in two overlapping periods: count it once.
+  const seen = new Set<string>();
   for (const r of rows) {
+    if (r.transaction_id) {
+      if (seen.has(r.transaction_id)) continue;
+      seen.add(r.transaction_id);
+    }
     const name = [r.transaction_first_name, r.transaction_last_name]
       .map((s) => s?.trim())
       .filter(Boolean)

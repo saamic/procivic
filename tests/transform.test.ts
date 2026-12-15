@@ -151,11 +151,14 @@ describe("committeeTotals", () => {
   it("flags a year whose periods disagree with the filer's own year-to-date", () => {
     // Recorded Form 460 summaries for "No Lifetime Ban" as of June 2026: consistent then.
     expect(committeeTotals(raw("sf_ethics_propb_no_summary")).inconsistentYears).toEqual([]);
+    // Since then it reported $4,000 in two overlapping periods; its year-to-date counts it once.
     const out = committeeTotals([
-      row("2026-01-01", "2026-04-18", "2026-05-20", 2800, 2800),
-      row("2026-04-19", "2026-06-30", "2026-07-03", 4000, 2900),
+      row("2026-01-01", "2026-05-16", "2026-05-21", 20350, 20350),
+      row("2026-05-17", "2026-05-27", "2026-05-29", 18500, 38850),
+      row("2026-05-27", "2026-06-30", "2026-07-03", 4000.37, 38850.42),
     ]);
     expect(out.inconsistentYears).toEqual(["2026"]);
+    expect(out.totalContributions).toBe(38850.42);
   });
 });
 
@@ -166,10 +169,13 @@ describe("topContributors", () => {
       { form_type: "C", calculated_amount: "50.5", transaction_last_name: "ACME PAC" },
       { form_type: "A", calculated_amount: "120", transaction_first_name: "Ann", transaction_last_name: "Lee" },
       { form_type: "A", calculated_amount: "999" },
+      { form_type: "C", calculated_amount: "50.5", transaction_last_name: "Acme PAC", transaction_id: "t1" },
+      { form_type: "C", calculated_amount: "50.5", transaction_last_name: "Acme PAC", transaction_id: "t1" },
     ];
     expect(topContributors(rows)).toEqual([
-      { name: "Acme PAC", amount: 150.5 },
+      { name: "Acme PAC", amount: 201 },
       { name: "Ann Lee", amount: 120 },
     ]);
+    // "t1" was reported in two overlapping periods and is counted once.
   });
 });

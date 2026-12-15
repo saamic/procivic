@@ -15,8 +15,13 @@ function url(dataset: string, params: Record<string, string>): string {
   return u.toString();
 }
 
-export function summarySourceUrl(filerNid: string): string {
-  return url(SUMMARY, { filer_nid: filerNid, form_type: "FPPC460" });
+/** A public link to the Form 460 summaries of one committee, or of several at once. */
+export function summarySourceUrl(...filerNids: string[]): string {
+  return filerNids.length === 1
+    ? url(SUMMARY, { filer_nid: filerNids[0], form_type: "FPPC460" })
+    : url(SUMMARY, {
+        $where: `form_type = 'FPPC460' AND filer_nid in (${filerNids.map((n) => `'${n}'`).join(", ")})`,
+      });
 }
 
 async function getAll<T>(dataset: string, params: Record<string, string>): Promise<T[]> {
@@ -60,6 +65,7 @@ export async function getForm460Summaries(filerNid: string): Promise<SummaryRow[
 
 export interface TransactionRow {
   form_type: string;
+  transaction_id?: string;
   calculated_amount?: string;
   transaction_first_name?: string;
   transaction_last_name?: string;
