@@ -149,6 +149,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          # Agent-edited tests and ingest code run in this job, so git keeps no token.
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -165,11 +167,13 @@ jobs:
       - run: npm run data:check -- --max-age-days=3
       - run: npm run build
       - name: Commit to main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "procivic-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh data ($(date -u +%F))"
-          git push origin HEAD:main
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main
 
   report:
     needs: [refresh, publish]
