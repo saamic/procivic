@@ -1,0 +1,212 @@
+name: Refresh data
+
+# Daily: re-fetch every source, recompute, verify, and publish to main (Vercel deploys main).
+# On any failure, every Monday, or on request: a Claude agent maintains the engine first.
+# The agents never hold write access: they produce a patch, and a separate job publishes it
+# only after an independent verifier and the full test suite pass.
+
+on:
+  schedule:
+    - cron: "17 13 * * *" # daily, 13:17 UTC (early morning Pacific)
+  workflow_dispatch:
+    inputs:
+      maintain:
+        description: Run the maintenance agent even if the refresh is clean
+        type: boolean
+        default: false
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+    env:
+      FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+      OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Refresh from sources
+        id: ingest
+        continue-on-error: true
+        run: npm run ingest -- --require-keys
+
+      - name: Decide whether the maintenance agent runs
+        id: plan
+        run: |
+          if [ "${{ steps.ingest.outcome }}" != "success" ] || [ "${{ inputs.maintain }}" = "true" ] \
+            || [ "$(date -u +%u)" = "1" ]; then
+            echo "maintain=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Maintenance agent
+        id: maintain
+        if: steps.plan.outputs.maintain == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: Read .github/agent/maintain.md and follow it exactly.
+          claude_args: >-
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run ingest:*),Bash(npm run ingest),Bash(npm test),Bash(npm run typecheck),Bash(npm run data:check),Bash(git diff:*),Bash(git status)"
+            --json-schema '{"type":"object","properties":{"summary":{"type":"string"},"allow_large_change":{"type":"array","items":{"type":"string"}},"needs_human":{"type":"array","items":{"type":"string"}}},"required":["summary","allow_large_change","needs_human"]}'
+
+      - name: Save the maintenance agent's report
+        if: steps.plan.outputs.maintain == 'true'
+        env:
+          OUTPUT: ${{ steps.maintain.outputs.structured_output }}
+        run: printf '%s\n' "${OUTPUT:-"{}"}" > maintain-report.json
+
+      # The agent may change inputs and code, never derived numbers: this rerun regenerates
+      # every derived figure from the sources and is the only thing that writes them.
+      - name: Regenerate after maintenance
+        if: steps.plan.outputs.maintain == 'true'
+        run: |
+          flags=$(jq -r '(.allow_large_change // [])[] | select(test("^(race|candidate|measure):[a-z0-9-]+$")) | "--allow-large-change=" + .' maintain-report.json)
+          npm run ingest -- --require-keys $flags
+
+      - name: Only data, ingest code and tests may change
+        run: |
+          git add -A
+          outside=$(git diff --cached --name-only | grep -Ev '^(data|ingest|tests)/' || true)
+          if [ -n "$outside" ]; then
+            echo "Changes outside data/, ingest/ and tests/ need a human:"; echo "$outside"; exit 1
+          fi
+
+      - name: Tests and checks
+        run: |
+          npm run typecheck
+          npm test
+          npm run data:check -- --max-age-days=3
+
+      - name: Build the patch
+        id: patch
+        run: |
+          git diff --cached --binary > refresh.patch
+          # Substantive = anything other than the "last checked" dates.
+          if [ -n "$(git diff --cached --name-only -- . ':!data/freshness.json')" ]; then
+            echo "substantive=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -s refresh.patch ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Independent verifier
+        id: verify
+        if: steps.patch.outputs.substantive == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: Read .github/agent/verify.md and follow it exactly.
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,WebFetch,Bash(git diff:*),Bash(git status)"
+            --json-schema '{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail"]},"checked":{"type":"array","items":{"type":"string"}},"problems":{"type":"array","items":{"type":"string"}}},"required":["verdict","checked","problems"]}'
+
+      - name: Enforce the verifier's verdict
+        if: steps.patch.outputs.substantive == 'true'
+        env:
+          OUTPUT: ${{ steps.verify.outputs.structured_output }}
+        run: |
+          printf '%s\n' "${OUTPUT:-"{}"}" > verify-report.json
+          jq . verify-report.json
+          # The verifier has no edit tools; make sure the tree still matches the patch.
+          git add -A
+          git diff --cached --binary | cmp -s - refresh.patch || { echo "tree changed during verification"; exit 1; }
+          [ "$(jq -r .verdict verify-report.json)" = "pass" ]
+
+      - name: Upload patch and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh
+          path: |
+            refresh.patch
+            *-report.json
+          if-no-files-found: ignore
+
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          # Agent-edited tests and ingest code run in this job, so git keeps no token.
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: refresh
+          path: ${{ runner.temp }}/refresh
+      - name: Apply the verified patch
+        run: git apply --index "$RUNNER_TEMP/refresh/refresh.patch"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run data:check -- --max-age-days=3
+      - run: npm run build
+      - name: Commit to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "procivic-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh data ($(date -u +%F))"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main
+
+  report:
+    needs: [refresh, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      FAILED: ${{ needs.refresh.result == 'failure' || needs.publish.result == 'failure' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: refresh
+      - name: Open or update an issue when the site was not refreshed or needs a human
+        run: |
+          {
+            if [ "$FAILED" = "true" ]; then
+              echo "The data refresh did not publish. The live site is unchanged."
+            fi
+            echo; echo "Run: $RUN_URL"
+            for f in ingest maintain verify; do
+              if [ -s "$f-report.json" ]; then
+                echo; echo "### $f report"; echo '```json'; jq . "$f-report.json" | head -c 15000; echo; echo '```'
+              fi
+            done
+          } > body.md
+          needs_human=$(jq '(.needs_human // []) | length' maintain-report.json 2>/dev/null || echo 0)
+          if [ "$FAILED" != "true" ] && [ "$needs_human" = "0" ]; then exit 0; fi
+          title="Data refresh needs attention"
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body-file body.md
+          else gh issue create --title "$title" --body-file body.md; fi

@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "candidate:scott-wiener": {
+      "fec": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-11-23"
+      },
+      "fec-itemized": {
+        "checkedAt": "2026-06-13"
+      },
+      "openstates": {
+        "checkedAt": "2026-12-15"
+      }
+    },
+    "measure:prop-a-earthquake-bond": {
+      "sfethics": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-08-21"
+      }
+    },
+    "measure:prop-b-term-limits": {
+      "sfethics": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-08-10"
+      }
+    },
+    "measure:prop-c-small-business-tax-cuts": {
+      "sfethics": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-06-30"
+      }
+    },
+    "measure:prop-d-business-tax": {
+      "sfethics": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-10-17"
+      }
+    },
+    "race:us-house-ca11": {
+      "fec": {
+        "checkedAt": "2026-12-15",
+        "asOf": "2026-11-23"
+      }
+    }
+  }
+}

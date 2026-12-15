@@ -1,3 +1,4 @@
+import { DataFreshness } from "@/components/shared/DataFreshness";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FileText, MessageSquareQuote, Network, Scale } from "lucide-react";
@@ -88,8 +89,10 @@ export default async function MeasurePage({
           {m.result && (
             <div className="border-t border-border pt-3">
               <p className="text-sm text-foreground">
-                <span className="font-semibold">Result:</span> {m.result.outcome} — YES{" "}
-                {m.result.yesPct}% / NO {m.result.noPct}%{" "}
+                <span className="font-semibold">Result:</span> {m.result.outcome}
+                {m.result.yesPct != null && m.result.noPct != null
+                  ? ` — YES ${m.result.yesPct}% / NO ${m.result.noPct}%`
+                  : ""}{" "}
                 <SourceLink href={m.result.sourceUrl} className="ml-1">
                   source
                 </SourceLink>
@@ -113,6 +116,7 @@ export default async function MeasurePage({
               {m.funding.notes}
             </p>
           )}
+          <DataFreshness entity={`measure:${m.slug}`} />
         </div>
       </ProfileSection>
 

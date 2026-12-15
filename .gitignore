@@ -30,3 +30,7 @@ yarn-error.log*
 
 # macOS
 .DS_Store
+
+# data refresh run artifacts (rebuilt on every run)
+*-report.json
+refresh.patch

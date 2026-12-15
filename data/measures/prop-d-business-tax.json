@@ -23,7 +23,7 @@
     {
       "issue": "inequality_labor",
       "yesDirection": 1,
-      "weight": 1.0,
+      "weight": 1,
       "rationale": "YES targets CEO-to-worker pay inequality directly."
     }
   ],
@@ -31,62 +31,117 @@
     "support": [
       {
         "committee": "Yes on D - Stand Up for SF sponsored by labor organizations",
-        "amount": 2990487.03
+        "amount": 3386911.64,
+        "monetaryAmount": 3260253,
+        "filerNid": "214966146",
+        "fppcId": "1484969",
+        "side": "support",
+        "status": "ACTIVE",
+        "asOf": "2026-10-17",
+        "topDonors": [
+          {
+            "name": "Saikat Chakrabarti",
+            "amount": 600000
+          },
+          {
+            "name": "Service Employees International Union Local 1021 Issues PAC",
+            "amount": 600000
+          },
+          {
+            "name": "Dignity CA Service Employees International Union SEIU Local 2015",
+            "amount": 407981.32
+          },
+          {
+            "name": "California Workers' Justice Coalition sponsored by Service Employees International Union Local 1021",
+            "amount": 400000
+          },
+          {
+            "name": "International Federation of Professional and Technical Engineers - Local 21 TJ Anthony PAC Fund",
+            "amount": 385000
+          },
+          {
+            "name": "Service Employees International Union - SEIU Local 2015 Issues PAC",
+            "amount": 350000
+          },
+          {
+            "name": "International Federation of Professional and Technical Engineers, Local 21 Issues PAC",
+            "amount": 120000
+          },
+          {
+            "name": "SEIU California State Council for Working People",
+            "amount": 100000
+          },
+          {
+            "name": "International Federation of Professional and Technical Engineers Local 21",
+            "amount": 59310.5
+          },
+          {
+            "name": "California Nurses Association / National Nurses Organizing Committee (CNA / NNOC PAC)",
+            "amount": 50000
+          }
+        ],
+        "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=214966146&form_type=FPPC460"
       }
     ],
     "oppose": [
       {
         "committee": "YES ON C, NO ON D TO PROTECT SAN FRANCISCO'S SMALL BUSINESSES AND ECONOMIC RECOVERY, SPONSORED BY SAN FRANCISCO CIVIC ORGANIZATIONS",
-        "amount": 6075009.05
-      }
-    ],
-    "sourceUrl": "https://data.sfgov.org/resource/9ggq-m8hp.json?$where=filer_nid%20in%20('215118470','214966146')%20AND%20form_type='FPPC460'&$order=end_date%20DESC",
-    "asOf": "2026-05-27",
-    "metric": "Total contributions received, calendar-year-to-date (FPPC Form 460, line 5 col B), final pre-election filing (period ending 2026-05-27).",
-    "committees": [
-      {
-        "filerNid": "214966146",
-        "fppcId": "1484969",
-        "name": "Yes on D - Stand Up for SF sponsored by labor organizations",
-        "side": "support",
-        "monetaryContributionsYtd": 2885128.00,
-        "totalContributionsYtd": 2990487.03,
-        "topDonors": [
-          { "donor": "Service Employees International Union Local 1021 Issues PAC", "kind": "pac", "amount": 600000 },
-          { "donor": "Chakrabarti (Saikat Chakrabarti, CA-11 candidate, San Francisco)", "kind": "donor", "amount": 600000 },
-          { "donor": "California Workers' Justice Coalition (sponsored by SEIU Local 1021)", "kind": "pac", "amount": 400000 },
-          { "donor": "Dignity CA SEIU Local 2015", "kind": "pac", "amount": 400000 },
-          { "donor": "IFPTE Local 21 — TJ Anthony PAC Fund", "kind": "pac", "amount": 385000 },
-          { "donor": "SEIU Local 2015 Issues PAC", "kind": "pac", "amount": 350000 },
-          { "donor": "IFPTE Local 21 Issues PAC", "kind": "pac", "amount": 120000 },
-          { "donor": "SEIU California State Council for Working People", "kind": "pac", "amount": 100000 }
-        ]
-      },
-      {
+        "amount": 6600009.05,
+        "monetaryAmount": 6027850.01,
         "filerNid": "215118470",
         "fppcId": "1485633",
-        "name": "YES ON C, NO ON D TO PROTECT SAN FRANCISCO'S SMALL BUSINESSES AND ECONOMIC RECOVERY, SPONSORED BY SAN FRANCISCO CIVIC ORGANIZATIONS",
         "side": "oppose",
-        "monetaryContributionsYtd": 5502850.01,
-        "totalContributionsYtd": 6075009.05,
-        "note": "Joint committee: supports Prop C AND opposes Prop D. Per NOTES.md committee-name attribution, its money is the primary organized opposition to Prop D and is attributed to the OPPOSE side here.",
+        "status": "ACTIVE",
+        "asOf": "2026-06-30",
+        "note": "Joint \"Yes on C, No on D\" committee; the same money appears as support on Prop C.",
         "topDonors": [
-          { "donor": "Neighbors for a Better San Francisco Advocacy", "kind": "committee", "amount": 850000 },
-          { "donor": "Moritz (Michael Moritz, venture capitalist)", "kind": "donor", "amount": 625000 },
-          { "donor": "Brin (Sergey Brin, Google co-founder; Reno NV)", "kind": "donor", "amount": 500000 },
-          { "donor": "Larsen (Chris Larsen, Ripple co-founder; San Francisco)", "kind": "donor", "amount": 500000 },
-          { "donor": "SF Forward (sponsored by San Francisco Chamber of Commerce)", "kind": "committee", "amount": 350000 },
-          { "donor": "Williams-Sonoma, Inc.", "kind": "industry", "amount": 300000 },
-          { "donor": "Visa, Inc.", "kind": "industry", "amount": 275000 },
-          { "donor": "Google LLC and affiliated entities", "kind": "industry", "amount": 250000 },
-          { "donor": "PG&E Corporation and affiliated entities", "kind": "industry", "amount": 250000 },
-          { "donor": "Amazon.com Services LLC", "kind": "industry", "amount": 200000 },
-          { "donor": "Emerson Collective, LLC", "kind": "industry", "amount": 200000 },
-          { "donor": "Meta Platforms, Inc.", "kind": "industry", "amount": 200000 }
+          {
+            "name": "NEIGHBORS FOR A BETTER SAN FRANCISCO ADVOCACY",
+            "amount": 860000
+          },
+          {
+            "name": "MICHAEL MORITZ",
+            "amount": 625000
+          },
+          {
+            "name": "CHRIS LARSEN",
+            "amount": 500000
+          },
+          {
+            "name": "SERGEY BRIN",
+            "amount": 500000
+          },
+          {
+            "name": "SF FORWARD SPONSORED BY SAN FRANCISCO CHAMBER OF COMMERCE",
+            "amount": 350000
+          },
+          {
+            "name": "WILLIAMS-SONOMA, INC.",
+            "amount": 300000
+          },
+          {
+            "name": "VISA, INC",
+            "amount": 275000
+          },
+          {
+            "name": "GOOGLE LLC AND AFFILIATED ENTITIES(RESPONSIBLE OFFICER: ROB BIEDERMAN)",
+            "amount": 250000
+          },
+          {
+            "name": "PG&E CORPORATION AND AFFILIATED ENTITIES",
+            "amount": 250000
+          },
+          {
+            "name": "TONY XU",
+            "amount": 250000
+          }
         ],
-        "topDonorsSourceUrl": "https://data.sfgov.org/resource/pitq-e56w.json?$where=filer_nid='215118470'%20AND%20record_type='RCPT'%20AND%20form_type='A'&$select=transaction_last_name,sum(transaction_amount_1)%20as%20amt&$group=transaction_last_name&$order=amt%20DESC"
+        "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215118470&form_type=FPPC460"
       }
-    ]
+    ],
+    "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?%24where=form_type+%3D+%27FPPC460%27+AND+filer_nid+in+%28%27214966146%27%2C+%27215118470%27%29",
+    "asOf": "2026-10-17",
+    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year. The opposing committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the support on Prop C."
   },
   "result": {
     "outcome": "FAILED",
@@ -97,10 +152,5 @@
     "totalValidVotes": 251450,
     "sourceUrl": "https://en.wikipedia.org/wiki/2026_San_Francisco_Proposition_D"
   },
-  "dataTier": 2,
-  "generatedAt": "2026-06-13",
-  "sources": {
-    "summary": ["SPUR voter guide", "GrowSF voter guide", "Wikipedia 2026 SF Prop D", "SF Standard", "ABC7"],
-    "funding": "SF Ethics via DataSF SODA — Filers 4c8t-ngau, Summary 9ggq-m8hp, Transactions pitq-e56w (committees matched to Prop D by name per measures.ts committeeNameHints / NOTES.md)"
-  }
+  "dataTier": 2
 }

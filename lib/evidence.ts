@@ -189,7 +189,11 @@ export function buildMeasureEvidence(slug: string): EvidenceBundle | null {
     lines.push("");
     const resultMarker = cite(m.result.sourceUrl, `Prop ${m.code} — official result`);
     lines.push(
-      `RESULT: ${m.result.outcome} — Yes ${m.result.yesPct}% / No ${m.result.noPct}%${
+      `RESULT: ${m.result.outcome}${
+        m.result.yesPct != null && m.result.noPct != null
+          ? ` — Yes ${m.result.yesPct}% / No ${m.result.noPct}%`
+          : ""
+      }${
         resultMarker ? ` ${resultMarker}` : ""
       }.`,
     );

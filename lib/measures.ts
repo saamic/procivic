@@ -21,8 +21,8 @@ export interface MeasureCommittee {
 
 export interface MeasureResult {
   outcome: string;
-  yesPct: number;
-  noPct: number;
+  yesPct?: number;
+  noPct?: number;
   yesVotes?: number;
   noVotes?: number;
   totalValidVotes?: number;

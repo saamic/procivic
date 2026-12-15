@@ -16,7 +16,7 @@
     {
       "issue": "business_tax",
       "yesDirection": -1,
-      "weight": 1.0,
+      "weight": 1,
       "basis": "stated",
       "rationale": "YES lowers business taxes — raising the Gross Receipts Tax small-business exemption from $5M to $7.5M — the lower-tax end of the axis. (Prop C also temporarily accelerates one Top Executive Pay Tax step to 2027, but its dominant, headline effect is a net business-tax cut of roughly $30-40M/yr.)",
       "derivedFrom": [
@@ -28,47 +28,69 @@
   "funding": {
     "support": [
       {
-        "committee": "Yes on C, No on D to Protect San Francisco's Small Businesses and Economic Recovery, sponsored by San Francisco Civic Organizations",
-        "amount": 6027850,
+        "committee": "YES ON C, NO ON D TO PROTECT SAN FRANCISCO'S SMALL BUSINESSES AND ECONOMIC RECOVERY, SPONSORED BY SAN FRANCISCO CIVIC ORGANIZATIONS",
+        "amount": 6600009.05,
+        "monetaryAmount": 6027850.01,
         "filerNid": "215118470",
         "fppcId": "1485633",
         "side": "support",
+        "status": "ACTIVE",
+        "asOf": "2026-06-30",
+        "note": "Joint \"Yes on C, No on D\" committee; the same money appears as opposition on Prop D.",
         "topDonors": [
-          { "name": "Neighbors for a Better San Francisco Advocacy", "amount": 850000 },
-          { "name": "Michael Moritz", "amount": 625000 },
-          { "name": "Sergey Brin (Google co-founder)", "amount": 500000 },
-          { "name": "Chris Larsen (Ripple executive chairman)", "amount": 500000 },
-          { "name": "SF Forward, sponsored by San Francisco Chamber of Commerce", "amount": 350000 },
-          { "name": "Williams-Sonoma, Inc.", "amount": 300000 },
-          { "name": "Visa, Inc.", "amount": 275000 },
-          { "name": "Google LLC and affiliated entities", "amount": 250000 },
-          { "name": "Tony Xu (DoorDash CEO)", "amount": 250000 },
-          { "name": "PG&E Corporation and affiliated entities", "amount": 250000 }
+          {
+            "name": "NEIGHBORS FOR A BETTER SAN FRANCISCO ADVOCACY",
+            "amount": 860000
+          },
+          {
+            "name": "MICHAEL MORITZ",
+            "amount": 625000
+          },
+          {
+            "name": "CHRIS LARSEN",
+            "amount": 500000
+          },
+          {
+            "name": "SERGEY BRIN",
+            "amount": 500000
+          },
+          {
+            "name": "SF FORWARD SPONSORED BY SAN FRANCISCO CHAMBER OF COMMERCE",
+            "amount": 350000
+          },
+          {
+            "name": "WILLIAMS-SONOMA, INC.",
+            "amount": 300000
+          },
+          {
+            "name": "VISA, INC",
+            "amount": 275000
+          },
+          {
+            "name": "GOOGLE LLC AND AFFILIATED ENTITIES(RESPONSIBLE OFFICER: ROB BIEDERMAN)",
+            "amount": 250000
+          },
+          {
+            "name": "PG&E CORPORATION AND AFFILIATED ENTITIES",
+            "amount": 250000
+          },
+          {
+            "name": "TONY XU",
+            "amount": 250000
+          }
         ],
-        "sourceUrl": "https://data.sfgov.org/resource/9ggq-m8hp.json?filer_nid=215118470"
+        "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215118470&form_type=FPPC460"
       }
     ],
     "oppose": [],
-    "sourceUrl": "https://data.sfgov.org/resource/9ggq-m8hp.json?filer_nid=215118470",
-    "asOf": "2026-05-27",
-    "dataLoadedAt": "2026-06-13",
-    "notes": "Support total = $6,027,850 monetary contributions (FPPC Form 460 Line 1, summed across the six non-overlapping filing periods for the registered Yes-on-C committee, filer_nid 215118470); this matches the sum of the committee's 63 itemized Schedule A monetary transactions ($6,027,850.00) exactly, and is independently corroborated by the SF Standard's reported '$6.6 million raised' for Prop C (citing Neighbors for a Better SF, Michael Moritz, Chris Larsen and Sergey Brin — all of which appear here). Including $572,159 in nonmonetary contributions (Form 460 Line 4 / Schedule C), total contributions reach $6,600,009 (Form 460 Line 5). CROSS-MEASURE NOTE (per NOTES.md): this committee is a 'Yes on C, No on D' committee — its money is attributed to the Prop C SUPPORT side here; the same committee's opposition spending is the No-on-D side on the Prop D profile. NO dedicated 'No on C' opposition committee registered for the June 2, 2026 ballot in DataSF — opposition to Prop C was organized chiefly through the union-backed Yes-on-D campaign (filer_nid 214966146, 'Yes on D - Stand Up for SF'), but because that committee's registered name declares only a Yes-on-D position (not 'No on C'), it is not attributed to the Prop C oppose side under the name-matching rule. Prop C oppose funding via a dedicated committee: none reported (label: opposition funding unavailable / $0 reported)."
+    "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215118470&form_type=FPPC460",
+    "asOf": "2026-06-30",
+    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year. The supporting committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the opposition on Prop D. No committee registered specifically to oppose Prop C."
   },
   "result": {
     "outcome": "failed",
     "noPercentApprox": 64,
     "sourceUrl": "https://sfstandard.com/2026/06/02/san-francisco-overpaid-ceo-tax-explained-primary-election/"
   },
-  "dataTier": 2,
-  "meta": {
-    "fundingSource": "SF Ethics via DataSF SODA — Filers 4c8t-ngau, Summary Totals 9ggq-m8hp, Transactions pitq-e56w",
-    "committeeMatch": "Matched by NAME via committeeNameHints in config/measures.ts ('Yes on C', \"Protect San Francisco's Small Businesses\"); confirmed as the June 2, 2026 committee because it is the only Yes-on-C filer with transactions running through the 2026-06-02 election date (first txn 2025-12-22, last 2026-06-02). Other 'Yes on C' filers in DataSF are from prior election cycles.",
-    "rawCache": [
-      "data/raw/datasf_propc_filer_215118470.json",
-      "data/raw/datasf_propc_summary_215118470.json",
-      "data/raw/datasf_propc_transactions_215118470.json",
-      "data/raw/datasf_propc_committee_namesearch.json"
-    ],
-    "generatedAt": "2026-06-13"
-  }
+  "dataTier": 2
 }
