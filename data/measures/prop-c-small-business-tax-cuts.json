@@ -85,7 +85,7 @@
     "oppose": [],
     "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215118470&form_type=FPPC460",
     "asOf": "2026-06-30",
-    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), summed across all reporting periods. The supporting committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the opposition on Prop D. No committee registered specifically to oppose Prop C."
+    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year. The supporting committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the opposition on Prop D. No committee registered specifically to oppose Prop C."
   },
   "result": {
     "outcome": "failed",

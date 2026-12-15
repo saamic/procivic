@@ -83,7 +83,7 @@
     "oppose": [],
     "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215726436&form_type=FPPC460",
     "asOf": "2026-08-21",
-    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), summed across all reporting periods. No committee registered with SF Ethics to oppose Prop A, so no opposition funding is reported. (\"No on A, Stop the Engardio Recall\" is an unrelated measure on a different ballot.)"
+    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year. No committee registered with SF Ethics to oppose Prop A, so no opposition funding is reported. (\"No on A, Stop the Engardio Recall\" is an unrelated measure on a different ballot.)"
   },
   "result": {
     "outcome": "PASSED",

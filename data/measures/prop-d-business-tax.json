@@ -139,9 +139,9 @@
         "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=215118470&form_type=FPPC460"
       }
     ],
-    "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?filer_nid=214966146&form_type=FPPC460",
+    "sourceUrl": "https://data.sf.gov/resource/9ggq-m8hp.json?%24where=form_type+%3D+%27FPPC460%27+AND+filer_nid+in+%28%27214966146%27%2C+%27215118470%27%29",
     "asOf": "2026-10-17",
-    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), summed across all reporting periods. The opposing committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the support on Prop C."
+    "notes": "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year. The opposing committee is a joint \"Yes on C, No on D\" committee, so its total also appears as the support on Prop C."
   },
   "result": {
     "outcome": "FAILED",

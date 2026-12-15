@@ -84,9 +84,9 @@ async function ingestRace(id: string): Promise<EntityReport> {
     if (!c.fecCandidateId) continue;
     const t = totals.get(c.fecCandidateId);
     if (!t) {
-      // No financial reports on file. Never show that as "$0 raised"; but a figure that
-      // was there before and vanished is a source problem, caught by guardRace.
-      if (!c.funding?.total) delete c.funding;
+      // No totals on file. Never show that as "$0 raised", and never keep an old figure
+      // we could not re-check: guardRace blocks the run if a real figure vanished.
+      delete c.funding;
       continue;
     }
     c.funding = { total: t.receipts, sourceUrl: candidateUrl(c.fecCandidateId) };
@@ -229,9 +229,9 @@ async function ingestMeasure(spec: MeasureSpec): Promise<EntityReport> {
   }
   for (const side of ["support", "oppose"] as const) sides[side].sort((a, b) => b.amount - a.amount);
 
-  const first = sides.support[0] ?? sides.oppose[0];
+  const listed = [...sides.support, ...sides.oppose].map((c) => c.filerNid as string);
   const notes = [
-    "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), summed across all reporting periods.",
+    "Each total is every contribution the committee has reported on its Form 460 filings (line 5: money, loans and non-monetary), using its year-to-date figure for each calendar year.",
     spec.fundingNote,
   ]
     .filter(Boolean)
